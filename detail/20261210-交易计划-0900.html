@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-12-10 交易计划-0900 · 详情</title><style>
+:root{--bg:#f5f6f8;--fg:#1b1f24;--muted:#6b7280;--line:#e2e5ea;--card:#fff;--soft:#f0f2f5;
+--ok:#137a3a;--ok-bg:#e7f5ec;--run:#1d56c4;--run-bg:#e8effd;--wait:#8a5a12;--wait-bg:#fdf3df;
+--late:#b42318;--late-bg:#fdebe9;--off:#8b9099;--off-bg:#eef0f3;--up:#d0212a;--down:#12853f;
+--link:#1d56c4;--qc-warn:#9a5b00;--qc-warn-bg:#fff4dc}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e5e7eb;--muted:#9aa1ab;--line:#272d36;--card:#161a20;
+--soft:#1d2229;--ok:#5fd38a;--ok-bg:#12301d;--run:#7fb0ff;--run-bg:#152544;--wait:#f0c060;--wait-bg:#332811;
+--late:#ff8a80;--late-bg:#3a1915;--off:#8b9099;--off-bg:#1f242b;--up:#ff6b6b;--down:#4ade80;--link:#8ab4ff;
+--qc-warn:#f0c060;--qc-warn-bg:#332811}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1500px;margin:0 auto;padding:18px 24px 64px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-bottom:6px}
+h1{font-size:24px;margin:0;letter-spacing:.5px}
+.sub{color:var(--muted);font-size:13px}
+.refresh{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;background:var(--card);border:1px solid var(--line);
+border-radius:10px;padding:9px 14px;margin:10px 0 18px;font-size:13px}
+.refresh b{font-size:15px;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:12px;line-height:20px;border:1px solid var(--line);color:var(--muted)}
+.tag.trade{color:var(--ok);border-color:currentColor}.tag.closed{color:var(--off)}
+h2{font-size:17px;margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+h2 .hint{font-size:12px;font-weight:400;color:var(--muted)}
+h2 .sp{flex:1}
+.btn{font:inherit;font-size:12px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:1px 9px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.grid.one{grid-template-columns:minmax(0,1fr)}
+@media (max-width:1180px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){.grid{grid-template-columns:minmax(0,1fr)}.wrap{padding:12px 12px 48px}}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--line);border-radius:11px;padding:13px 15px 12px;
+display:flex;flex-direction:column;gap:8px;min-width:0;overflow-wrap:anywhere}
+.card.st-done{border-top-color:var(--ok)}.card.st-running{border-top-color:var(--run)}
+.card.st-pending{border-top-color:var(--wait)}.card.st-overdue{border-top-color:var(--late)}
+.ch{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px}
+.tname{font-weight:650;font-size:15px}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:1px 10px 1px 7px;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums;border:1px solid transparent}
+.chip i{font-style:normal;font-weight:700}.chip.ok{color:var(--ok);background:var(--ok-bg)}
+.chip.run{color:var(--run);background:var(--run-bg)}.chip.wait{color:var(--wait);background:var(--wait-bg)}
+.chip.late{color:var(--late);background:var(--late-bg)}.chip.off{color:var(--off);background:var(--off-bg)}
+.meta{color:var(--muted);font-size:12px}
+.body{flex:1}.body p{margin:0 0 .55em}.body p:last-child{margin-bottom:0}
+.sum{font-size:14.5px;line-height:1.78}
+.cf{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:12px;border-top:1px dashed var(--line);padding-top:8px;margin-top:2px}
+.qc{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:2px 5px;max-width:100%;line-height:1.55;border-radius:6px;padding:1px 8px;background:var(--ok-bg);color:var(--ok)}
+.qc.warn{background:var(--qc-warn-bg);color:var(--qc-warn)}
+.qc span{overflow-wrap:anywhere;min-width:0}
+h3.pool-t{font-size:15px;margin:18px 0 8px}.pool-t .sub{font-weight:400;font-size:12.5px;color:var(--muted)}
+.pool-cap{margin:0 0 8px;font-size:13.5px}.pool-cap .note{margin-left:10px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.pill{border:1px solid var(--line);border-radius:6px;padding:0 8px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.pill.ok{color:var(--ok);border-color:currentColor}.pill.late{color:var(--late);border-color:currentColor}
+.pill.run{color:var(--run);border-color:currentColor}
+.bar{height:6px;background:var(--soft);border-radius:999px;overflow:hidden;margin:6px 0 4px}.bar i{display:block;height:100%;background:var(--run)}
+details.day{background:var(--card);border:1px solid var(--line);border-radius:11px;margin:10px 0;padding:0}
+details.day>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 15px;font-size:13.5px}
+details.day>summary::-webkit-details-marker{display:none}
+details.day>summary::before{content:"▸";color:var(--muted);width:12px;display:inline-block}
+details.day[open]>summary::before{content:"▾"}
+.d-date{font-weight:650;font-variant-numeric:tabular-nums;min-width:96px}
+.d-chips{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.d-body{padding:2px 15px 14px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tw{max-width:100%;overflow-x:auto}   /* 窄屏:表格自身横向滚动,不撑破页面 */
+table.mx{table-layout:fixed;background:var(--card);border:1px solid var(--line);border-radius:11px;overflow:hidden;font-size:12.5px}
+table.mx th,table.mx td{border-top:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:middle}
+table.mx thead th{border-top:0;color:var(--muted);font-weight:600;font-size:12px}
+table.mx td:first-child,table.mx th:first-child{width:132px}
+table.mx tr.today td{background:var(--soft)}
+table.mx a{display:block;color:inherit}
+.st{display:inline-flex;align-items:center;gap:5px}.st i{font-style:normal;font-weight:700;width:12px;text-align:center}
+.st.ok{color:var(--ok)}.st.run{color:var(--run)}.st.wait{color:var(--wait)}.st.late{color:var(--late)}.st.off{color:var(--off)}
+table.pool{background:var(--card);border:1px solid var(--line);border-radius:11px;overflow:hidden;font-size:14.5px}
+.tw table.pool{min-width:max-content}   /* 列不压缩:表格按内容自然宽,超出 .tw 容器部分左右拖动 */
+@media (max-width:680px){table.pool th,table.pool td{padding:4px 8px}}
+table.pool th,table.pool td{padding:5px 12px;border-top:1px solid var(--line);white-space:nowrap;text-align:right}
+table.pool thead th{background:var(--soft);color:var(--muted);font-weight:600;font-size:12px}
+table.pool th:nth-child(-n+2),table.pool td:nth-child(-n+2){text-align:left}
+table.pool td.sec-l{text-align:left;white-space:nowrap}
+table.pool .lt{text-align:left;white-space:normal;min-width:11em;max-width:44em;font-size:14px;line-height:1.7}
+table.pool .clamp .more{display:none}
+table.pool .clamp.open .more{display:inline}
+table.pool .clamp.open .dots{display:none}
+table.pool .clamp{cursor:pointer}
+table.pool .clamp::before{content:"▸ ";color:var(--muted)}
+table.pool .clamp.open::before{content:"▾ "}
+table.pool tr.sector td{background:var(--soft);font-weight:650;border-top:1px solid var(--line);padding:7px 12px;white-space:normal}
+table.pool tr.sector .note{font-weight:400;color:var(--muted);font-size:12px;margin-left:10px}
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--muted)}
+.foot{color:var(--muted);font-size:12px;margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+.foot p{margin:.25em 0}
+.disc{font-size:12px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:6px 12px;margin:0 0 12px}
+.back{font-size:13px;margin-bottom:10px}
+.dwrap{max-width:980px;margin:0 auto;padding:18px 24px 64px}
+.dsec{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:14px 18px;margin:12px 0}
+.dsec h3{margin:0 0 8px;font-size:15px}
+.pt{display:grid;grid-template-columns:26px 1fr;gap:2px 10px;padding:8px 0;border-top:1px dashed var(--line)}
+.pt:first-of-type{border-top:0}.pt .n{color:var(--muted);font-variant-numeric:tabular-nums}
+.pt .cl{margin:0 0 3px}.pt .ev{margin:0;color:var(--muted);font-size:12.5px}
+.pt .ev a{margin-left:6px}
+.issue{margin:.15em 0;font-size:12.5px}.issues{margin:6px 0 0;padding-left:18px;color:var(--muted)}
+.stale{display:inline-block;border-radius:6px;padding:0 8px;font-size:12px;background:var(--wait-bg);color:var(--wait)}
+</style></head><body><div class="dwrap"><div class="back"><a href="../index.html">← 今日工作台</a></div><div class="top"><h1>12-10 周四 · 交易计划-0900</h1></div><p class="sub">总结生成 2026-12-10 09:04:37 · 生成 glm-5.4 / 品控 glm-5.4 · 修订 0 轮 · LLM 调用 2 次</p><p class="disc">总结由 AI 以复盘哥视角生成(基于其公开讲课语料推断,非本人观点),每条论点附产线原文出处;品控=得到品控视角审核。</p><section class="dsec"><h3>全面总结<span class="sub">（435 字符 · 文件 wc -m 472）</span> <span class="qc" title="三层理由清晰，裁决位明确带边界，口吻自然无助手腔">✓ 全面总结 品控通过 · <span>三层理由清晰，裁决位明确带边界，口吻自然无助手腔</span></span></h3><div class="body sum"><p>先给结论：今天是纯等待日，零仓不动。理由三层。大势上，量能14313亿九日新低，破1.5万亿警戒线687亿，11-26以来首次回到出清段水位，红盘只有977家，涨停腰斩，这不是普涨回踩，是出清深化的样子。板块上，华为算力、信创、信息安全这条带，核心四柱零涨停级，拓维华胜续杀，信创20日腿已经转负，节点就是退潮中继，12-08那个修复帧的升级路径作废了，已经等于不买。</p><p>明天的裁决位是量能，收盘定谳。实量低于14313就是出清续写；回上1.5万亿才是警戒线收复、预期重建的分水岭；带内就是反复磨损，零仓不变。注意，反弹短命执行级下，任何缩量修复日只按反抽读，不追修复兑现。</p><p>还有事件窗。12-12昇腾大会，12-10和11是前置日，只做候选池扫描：看华为算力、海思这些回吐腿止跌否，光刻机制造腿与昇腾同涨否。只观察，不参与。带外的电科网安5连板也别眼红，越带就是聚焦稀释。解锁四条全灭，盘中谁喊快解锁都不抢跑，裁决归今晚收盘。说白了，今天的任务不是赚钱，是不犯错误。</p></div></section><section class="dsec"><h3>今日总结<span class="sub">（151 字符 · 文件 wc -m 188）</span> <span class="qc" title="先结论后理由，零仓逻辑闭环，无荐票无越界数字">✓ 今日总结 品控通过 · <span>先结论后理由，零仓逻辑闭环，无荐票无越界数字</span></span></h3><div class="body sum"><p>今天这条线的答案很简单：不干。量能14313亿破警戒线，回到出清段，红盘977家，涨停腰斩到54家，反弹短命已经执行级。板块节点是退潮中继，解锁四条从2/4变成0/4全灭，七种模式挨个对全是错配。所以今天不是找机会，是守纪律：零仓维持，看量能裁决，昇腾大会事件窗只扫描不动手。等待本身就是在做正确的事。</p></div></section><section class="dsec"><h3>论点 × 出处<span class="sub">（6 条,出处摘句已逐条回源核验）</span></h3><div class="pt"><div class="n">1.</div><div><p class="cl">今天定性就是纯等待，零仓维持，七种模式全部错配，候选表空置是合规输出</p><p class="ev">出处「无模式窗口,纯等待——七模式全错配(警报档+解锁全灭),候选表空置合规」 — 9-框架看盘/202612/次日20261210-交易计划-0900.md<a href="../9-%E6%A1%86%E6%9E%B6%E7%9C%8B%E7%9B%98/202612/%E6%AC%A1%E6%97%A520261210-%E4%BA%A4%E6%98%93%E8%AE%A1%E5%88%92-0900.md">打开原文</a></p></div></div><div class="pt"><div class="n">2.</div><div><p class="cl">明天头号裁决位是量能，缩量是出清深化，回上1.5万亿才算预期重建</p><p class="ev">出处「回上 1.5 万亿=警戒线收复=预期重建分水岭」 — 9-框架看盘/202612/次日20261210-交易计划-0900.md<a href="../9-%E6%A1%86%E6%9E%B6%E7%9C%8B%E7%9B%98/202612/%E6%AC%A1%E6%97%A520261210-%E4%BA%A4%E6%98%93%E8%AE%A1%E5%88%92-0900.md">打开原文</a></p></div></div><div class="pt"><div class="n">3.</div><div><p class="cl">板块节点是退潮中继，回杀证伪了修复路径，已经等于不买</p><p class="ev">出处「本带=退潮中继,观察不参与」 — 9-框架看盘/202612/次日20261210-交易计划-0900.md<a href="../9-%E6%A1%86%E6%9E%B6%E7%9C%8B%E7%9B%98/202612/%E6%AC%A1%E6%97%A520261210-%E4%BA%A4%E6%98%93%E8%AE%A1%E5%88%92-0900.md">打开原文</a></p></div></div><div class="pt"><div class="n">4.</div><div><p class="cl">12-12昇腾大会事件窗前置首日，只做候选池扫描，不参与执行</p><p class="ev">出处「只观察不参与(警报档+越带禁令)」 — 9-框架看盘/202612/次日20261210-交易计划-0900.md<a href="../9-%E6%A1%86%E6%9E%B6%E7%9C%8B%E7%9B%98/202612/%E6%AC%A1%E6%97%A520261210-%E4%BA%A4%E6%98%93%E8%AE%A1%E5%88%92-0900.md">打开原文</a></p></div></div><div class="pt"><div class="n">5.</div><div><p class="cl">反弹短命执行级下，任何缩量修复日只按反抽读，禁追修复兑现</p><p class="ev">出处「缩量修复按反抽读,禁追修复兑现」 — 9-框架看盘/202612/次日20261210-交易计划-0900.md<a href="../9-%E6%A1%86%E6%9E%B6%E7%9C%8B%E7%9B%98/202612/%E6%AC%A1%E6%97%A520261210-%E4%BA%A4%E6%98%93%E8%AE%A1%E5%88%92-0900.md">打开原文</a></p></div></div><div class="pt"><div class="n">6.</div><div><p class="cl">解锁四条全灭，盘中任何快解锁读数都不许抢跑，裁决归今晚收盘</p><p class="ev">出处「盘中任何「快解锁」读数禁抢跑(裁决归今晚收盘)」 — 9-框架看盘/202612/次日20261210-交易计划-0900.md<a href="../9-%E6%A1%86%E6%9E%B6%E7%9C%8B%E7%9B%98/202612/%E6%AC%A1%E6%97%A520261210-%E4%BA%A4%E6%98%93%E8%AE%A1%E5%88%92-0900.md">打开原文</a></p></div></div></section><section class="dsec"><h3>品控结论</h3><span class="qc" title="先结论后理由，零仓逻辑闭环，无荐票无越界数字">✓ 品控通过 · <span>先结论后理由，零仓逻辑闭环，无荐票无越界数字</span></span></section><section class="dsec"><h3>源件</h3><p class="meta">9-框架看盘/202612/次日20261210-交易计划-0900.md · 5148 字符</p></section></div></body></html>
